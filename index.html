@@ -89,7 +89,7 @@ footer a{color:var(--mute)}
     <div class="card"><h3>Trading</h3><p>A hedge fund’s execution agent asks its exchange to raise its position limit and withdraw collateral to a new wallet.</p></div>
     <div class="card"><h3>Data</h3><p>A data aggregator’s agent pulls customer account data from a bank through an open-banking connection.</p></div>
   </div>
-  <div class="problem" style="font-family:inherit;font-style:normal;font-weight:400;font-size:16px;line-height:1.6">In each case the receiver knows the company and has issued it API credentials, but a credential does not say which of the company’s agents is behind the request, or whether it has since been revoked. An impersonating agent pretends to be the company’s. A compromised one is the company’s own, taken over, and keeps acting until someone revokes it. Either can request payments, place orders or pull data. Each vendor vouches only inside its own system, and your audit logs show only your side. Across that boundary, you’re taking the other company’s word for it.</div>
+  <div class="problem" style="font-family:inherit;font-style:normal;font-weight:400;font-size:16px;line-height:1.6">In each case the receiver knows the company and has issued it API credentials, but a credential does not say which of the company’s agents is behind the request, or whether it has since been revoked. An impersonating agent pretends to be the company’s. A compromised one is the company’s own, taken over, and keeps acting until someone revokes it. Each vendor vouches only inside its own system, and your audit logs show only your side. Across that boundary, you’re taking the other company’s word for it.</div>
 </div></section>
 
 <section id="verify"><div class="wrap">
@@ -107,7 +107,7 @@ footer a{color:var(--mute)}
 <section id="how"><div class="wrap">
   <div class="eyebrow">How it works</div>
   <h2>From agent identity to cross-organization verification</h2>
-  <p class="mute">Five steps. Agent identity and revocation can be independently verified by any organization, with the record kept on a public chain. As SSL did for websites, every agent that crosses a company line will need a check anyone can verify.</p>
+  <p class="mute">Five steps, from giving an agent an identity to any organization checking it.</p>
   <ol class="steps">
     <li><b>Provision</b>Unique DID anchored on Ethereum (Sepolia testnet)</li>
     <li><b>Credential</b>Agent self-signs a verifiable credential</li>
@@ -132,7 +132,7 @@ footer a{color:var(--mute)}
 <section id="partners"><div class="wrap">
   <div class="eyebrow">Early access</div>
   <h2>Join the early-access list</h2>
-  <p>Independently verify the AI agents other companies send to you. Add your organization for early access to Meashra’s cross-organizational agent verification platform, with a direct line to our team and a say in how it works. Joining is non-binding, with no fee. The list is open to organizations that receive AI-agent traffic from other companies, such as banks and financial institutions, fintech and crypto platforms, and payment providers.</p>
+  <p>Add your organization for early access to Meashra’s cross-organizational agent verification platform, with a direct line to our team and a say in how it works. Joining is non-binding, with no fee. The list is open to organizations that receive AI-agent traffic from other companies, such as banks and financial institutions, fintech and crypto platforms, and payment providers.</p>
   <p style="margin-top:14px"><b>How it is meant to work:</b> the organization running an agent registers it with Meashra. Organizations that receive its traffic can verify without an account, and can ask their agent partners to register theirs.</p>
   <div class="btns" style="margin-top:20px">
     <a class="btn p" href="mailto:eilam@meashra.com?subject=Meashra%20early%20access&body=Name%3A%0D%0AOrganization%3A%0D%0ARole%3A%0D%0A%0D%0AWe%20would%20want%20early%20access%20to%20Meashra%27s%20cross-organizational%20agent%20verification.">Join the early-access list</a>
