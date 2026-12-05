@@ -234,7 +234,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     {name:'Payments agent',co:'claims Partner Co. · copied DID',did:'presents a copied DID',res:[0],stamp:'NOT VERIFIED',ok:false,
      labels:['Can’t prove key control'],cap:'Impersonator: fails the key-control check.'},
     {name:'Execution agent',co:'from Partner Co.',did:'did:nhim:11155111:0x…',res:[1,1,0],stamp:'REVOKED',ok:false,
-     labels:['Proves key control','Registered on-chain','Revoked on-chain'],cap:'Compromised and revoked: rejected by every organization that checks.'}
+     labels:['Proves key control','Registered on-chain','Revoked on-chain'],cap:'Compromised and revoked: rejected.'}
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var timers=[]; function at(ms,f){timers.push(setTimeout(f,ms));}
