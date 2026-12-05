@@ -145,7 +145,7 @@ footer a{color:var(--mute)}
   </div>
   <div class="pc-gate"></div>
   <div class="pc-sys">Your systems</div>
-  <div class="pc-card"><b class="pc-name">Payments agent</b><small class="pc-co">Company A</small><small class="pc-did">did:nhim:…</small><span class="pc-stamp"></span></div>
+  <div class="pc-card"><b class="pc-name">Payments agent</b><small class="pc-co">from Partner Co.</small><small class="pc-did">did:nhim:…</small><span class="pc-stamp"></span></div>
   <div class="pc-cap"></div>
 </div>
   </div>
@@ -228,11 +228,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
       gate=root.querySelector('.pc-gate'), sys=root.querySelector('.pc-sys'), cap=root.querySelector('.pc-cap'),
       nm=root.querySelector('.pc-name'), co=root.querySelector('.pc-co'), did=root.querySelector('.pc-did');
   var scenes=[
-    {name:'Payments agent',co:'Company A',did:'did:nhim:11155111:0xfccc…1456',res:[1,1,1],stamp:'VERIFIED',ok:true,
+    {name:'Payments agent',co:'from Partner Co.',did:'did:nhim:11155111:0xfccc…1456',res:[1,1,1],stamp:'VERIFIED',ok:true,
      labels:['Proves key control','Registered on-chain','Not revoked'],cap:'Registered agent: let in.'},
-    {name:'“Payments agent”',co:'claims Company A · copied DID',did:'presents a copied DID',res:[0],stamp:'NOT VERIFIED',ok:false,
+    {name:'“Payments agent”',co:'claims Partner Co. · copied DID',did:'presents a copied DID',res:[0],stamp:'NOT VERIFIED',ok:false,
      labels:['Can’t prove key control'],cap:'Impersonator: fails the key-control check.'},
-    {name:'Execution agent',co:'Company B',did:'did:nhim:11155111:0x…',res:[1,1,0],stamp:'REVOKED',ok:false,
+    {name:'Execution agent',co:'from Partner Co.',did:'did:nhim:11155111:0x…',res:[1,1,0],stamp:'REVOKED',ok:false,
      labels:['Proves key control','Registered on-chain','Revoked on-chain'],cap:'Compromised and revoked: rejected by every organization that checks.'}
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
