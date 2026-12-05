@@ -78,6 +78,38 @@ footer a{color:var(--mute)}
  #site-nav a.nav-cta{margin-top:16px;border-bottom:0;text-align:center;padding:13px}
 }
 @media (prefers-reduced-motion: reduce){.nav-toggle span{transition:none}}
+/* passport-control animation */
+.pc,.pc *{box-sizing:border-box}
+.pc{position:relative;width:100%;max-width:560px;aspect-ratio:560/320;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;font-size:12px}
+.pc *{transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.pc-lane{position:absolute;left:4%;right:4%;top:64%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.pc-booth{position:absolute;left:41%;top:9%;width:30%;height:74%;border:1.5px solid var(--line);border-radius:10px;padding:9% 3% 0;background:var(--bg)}
+.pc-booth-t{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pc-check{display:flex;align-items:center;gap:6px;margin:8% 0;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;font-size:11px;line-height:1.25}
+.pc-check.on{opacity:1;transform:none}
+.pc-ic{flex:0 0 16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;background:var(--acc)}
+.pc-check.bad .pc-ic{background:var(--red)}
+.pc-check.bad{color:var(--red)}
+.pc-gate{position:absolute;left:71%;top:40%;width:4px;height:30%;border-radius:2px;background:var(--mute);transform-origin:top center;transition:transform .5s,background .3s}
+.pc-gate.open{transform:rotate(-80deg);background:var(--acc)}
+.pc-gate.shut{background:var(--red)}
+.pc-sys{position:absolute;right:3%;top:30%;width:18%;height:48%;border:1.5px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:11px;padding:4px;transition:border-color .3s,color .3s}
+.pc-sys.in{border-color:var(--acc);border-style:solid;color:var(--acc)}
+.pc-card{position:absolute;left:3%;top:44%;width:24%;padding:8px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--panel);box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;transition:transform .9s,opacity .4s}
+.pc-card b{display:block;font-size:11.5px;margin-bottom:2px}
+.pc-card small{display:block;color:var(--mute);font-size:9.5px;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-card.shake{animation:pcShake .45s}
+@keyframes pcShake{20%,60%{margin-left:-5px}40%,80%{margin-left:5px}}
+.pc-stamp{position:absolute;left:-8px;top:-20px;padding:3px 7px;border:2px solid currentColor;border-radius:5px;font-weight:800;font-size:10px;letter-spacing:.08em;transform:rotate(-12deg) scale(2.2);opacity:0;transition:transform .25s,opacity .25s;background:var(--panel)}
+.pc-stamp.on{opacity:1;transform:rotate(-12deg) scale(1)}
+.pc-stamp.ok{color:var(--acc)}
+.pc-stamp.no{color:var(--red)}
+.pc-cap{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-size:12px;font-weight:600;min-height:1.3em;opacity:0;transition:opacity .3s}
+.pc-cap.on{opacity:1}
+.pc-note{position:absolute;left:3%;top:5%;font-size:9.5px;color:var(--mute)}
+@media(max-width:480px){.pc-card b{font-size:10px}.pc-card small{font-size:8px}.pc-check{font-size:9.5px}.pc-stamp{font-size:8px;padding:2px 5px;top:-22px}.pc-cap{font-size:10.5px;padding:0 6px}.pc-booth-t{font-size:8px}}
+.hero-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:center}
+@media(max-width:820px){.hero-split{grid-template-columns:1fr;gap:28px}}
 </style>
 </head>
 <body>
@@ -89,14 +121,29 @@ footer a{color:var(--mute)}
 
 <main>
 <div class="wrap">
-  <div class="hero">
+  <div class="hero hero-split"><div class="hero-text">
     <span class="badge" style="font-weight:700">Cross-Organizational Agent Verification</span>
     <h1 style="font-size:clamp(1.9rem,3.9vw,2.7rem);margin-bottom:18px;max-width:660px;">Who vouches for other companies’ AI agents coming into your systems?</h1>
     <p class="hl hero-sub" style="margin:0 0 14px;font-size:20px;font-weight:700;line-height:1.35;color:var(--text)">Fight impersonating and compromised agents.</p>
     <p class="lead" style="color:var(--text);font-size:16px">Verify who another company’s AI agent is before it can move money, place an order or pull your data. Anyone can check, with no Meashra account. Think SSL for AI agents.</p>
     <div class="btns">
-      <a class="btn p" href="mailto:eilam@meashra.com?subject=Meashra%20early%20access&body=Name%3A%0D%0AOrganization%3A%0D%0ARole%3A%0D%0A%0D%0AWe%20would%20want%20early%20access%20to%20Meashra%27s%20cross-organizational%20agent%20verification.">Join the early-access list</a>
+      <a class="btn p" href="mailto:eilam@meashra.com?subject=Meashra%20early%20access&body=Name%3A%0D%0AOrganization%3A%0D%0ARole%3A%0D%0A%0D%0AWe%20would%20want%20early%20access%20to%20Meashra%27s%20cross-organizational%20agent%20verification.">Join early access</a>
       </div>
+    </div>
+    <div class="pc" role="img" aria-label="Animation: a registered agent passes Meashra's check; an impersonating agent and a revoked agent are rejected.">
+  <div class="pc-note">Illustrative · registry live on Ethereum Sepolia testnet</div>
+  <div class="pc-lane"></div>
+  <div class="pc-booth">
+    <div class="pc-booth-t">Meashra check</div>
+    <div class="pc-check" data-i="0"><span class="pc-ic">✓</span><span class="pc-l">Proves key control</span></div>
+    <div class="pc-check" data-i="1"><span class="pc-ic">✓</span><span class="pc-l">Registered on-chain</span></div>
+    <div class="pc-check" data-i="2"><span class="pc-ic">✓</span><span class="pc-l">Not revoked</span></div>
+  </div>
+  <div class="pc-gate"></div>
+  <div class="pc-sys">Your systems</div>
+  <div class="pc-card"><b class="pc-name">Payments agent</b><small class="pc-co">Company A</small><small class="pc-did">did:nhim:…</small><span class="pc-stamp"></span></div>
+  <div class="pc-cap"></div>
+</div>
   </div>
 </div>
 
@@ -169,5 +216,66 @@ function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'t
 b.addEventListener('click',function(){set(!n.classList.contains('open'))});
 n.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
+<script>
+(function(){
+  var root=document.querySelector('.pc'); if(!root) return;
+  var card=root.querySelector('.pc-card'), stamp=root.querySelector('.pc-stamp'),
+      checks=[].slice.call(root.querySelectorAll('.pc-check')),
+      gate=root.querySelector('.pc-gate'), sys=root.querySelector('.pc-sys'), cap=root.querySelector('.pc-cap'),
+      nm=root.querySelector('.pc-name'), co=root.querySelector('.pc-co'), did=root.querySelector('.pc-did');
+  var scenes=[
+    {name:'Payments agent',co:'Company A',did:'did:nhim:11155111:0xfccc…1456',res:[1,1,1],stamp:'VERIFIED',ok:true,
+     labels:['Proves key control','Registered on-chain','Not revoked'],cap:'Registered agent: let in.'},
+    {name:'“Payments agent”',co:'claims Company A',did:'presents a copied DID',res:[0],stamp:'NOT VERIFIED',ok:false,
+     labels:['Can’t prove key control'],cap:'Impersonator: fails the key-control check.'},
+    {name:'Execution agent',co:'Company B',did:'did:nhim:11155111:0x…',res:[1,1,0],stamp:'REVOKED',ok:false,
+     labels:['Proves key control','Registered on-chain','Revoked on-chain'],cap:'Compromised and revoked: rejected by every organization that checks.'}
+  ];
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timers=[]; function at(ms,f){timers.push(setTimeout(f,ms));}
+  function W(){return root.clientWidth;}
+  function reset(){
+    card.style.transition='none'; card.style.transform='translateX(0)'; card.style.opacity='0'; card.classList.remove('shake');
+    void card.offsetWidth; card.style.transition='';
+    stamp.className='pc-stamp'; stamp.textContent='';
+    checks.forEach(function(c){c.className='pc-check'; c.style.display='';});
+    gate.className='pc-gate'; sys.className='pc-sys'; cap.className='pc-cap';
+  }
+  function setLabels(s){
+    checks.forEach(function(c,i){
+      if(i<s.labels.length){c.querySelector('.pc-l').textContent=s.labels[i]; c.style.display='';}
+      else c.style.display='none';
+    });
+  }
+  function play(k){
+    var s=scenes[k]; reset(); setLabels(s);
+    nm.textContent=s.name; co.textContent=s.co; did.textContent=s.did; cap.textContent=s.cap;
+    var toBooth=W()*0.115, through=W()*0.735;
+    at(100,function(){card.style.opacity='1';});
+    at(500,function(){card.style.transform='translateX('+toBooth+'px)';});
+    s.res.forEach(function(r,i){
+      at(1500+i*500,function(){var c=checks[i]; c.classList.add('on'); if(!r){c.classList.add('bad'); c.querySelector('.pc-ic').textContent='✕';} else c.querySelector('.pc-ic').textContent='✓';});
+    });
+    var tStamp=1500+s.res.length*500+150;
+    at(tStamp,function(){stamp.textContent=s.stamp; stamp.classList.add(s.ok?'ok':'no'); stamp.classList.add('on');});
+    at(tStamp+500,function(){
+      cap.classList.add('on');
+      if(s.ok){gate.classList.add('open'); card.style.transform='translateX('+through+'px) scale(.82)'; at(700,function(){sys.classList.add('in');});}
+      else{gate.classList.add('shut'); card.classList.add('shake'); at(500,function(){card.style.transform='translateX(0)';});}
+    });
+    at(tStamp+3000,function(){card.style.opacity='0'; cap.classList.remove('on');});
+    at(tStamp+3500,function(){play((k+1)%scenes.length);});
+  }
+  function still(){
+    var s=scenes[0]; reset(); setLabels(s);
+    nm.textContent=s.name; co.textContent=s.co; did.textContent=s.did; cap.textContent=s.cap;
+    card.style.transition='none'; card.style.opacity='1'; card.style.transform='translateX('+W()*0.115+'px)';
+    checks.forEach(function(c){c.classList.add('on');});
+    stamp.textContent=s.stamp; stamp.className='pc-stamp ok on'; cap.classList.add('on');
+  }
+  if(reduce) still(); else play(0);
+  var rw; window.addEventListener('resize',function(){clearTimeout(rw); rw=setTimeout(function(){timers.forEach(clearTimeout); timers=[]; reduce?still():play(0);},250);});
+})();
+</script>
 </body>
 </html>
