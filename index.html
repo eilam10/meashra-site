@@ -81,7 +81,7 @@ footer a{color:var(--mute)}
 .pc,.pc *{box-sizing:border-box}
 .pc{position:relative;width:100%;max-width:680px;aspect-ratio:560/390;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;font-size:12px}
 .pc *{transition-timing-function:cubic-bezier(.4,0,.2,1)}
-.pc-lane{position:absolute;left:4%;right:4%;top:64%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.pc-lane{position:absolute;left:4%;right:4%;top:85%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
 .pc-booth{position:absolute;left:41%;top:15%;width:30%;height:70%;border:1.5px solid var(--line);border-radius:10px;padding:9% 3% 0;background:var(--bg)}
 .pc-booth-t{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-size:11.5px}
 .pc-check{display:flex;align-items:center;gap:6px;margin:8% 0;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;font-size:13.5px;line-height:1.25}
@@ -89,7 +89,7 @@ footer a{color:var(--mute)}
 .pc-ic{flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;background:var(--acc)}
 .pc-check.bad .pc-ic{background:var(--red)}
 .pc-check.bad{color:var(--red)}
-.pc-gate{position:absolute;left:71%;top:40%;width:4px;height:30%;border-radius:2px;background:var(--mute);transform-origin:top center;transition:transform .5s,background .3s}
+.pc-gate{position:absolute;left:71%;top:55%;width:4px;height:30%;border-radius:2px;background:var(--mute);transform-origin:top center;transition:transform .5s,background .3s}
 .pc-gate.open{transform:rotate(-90deg);background:var(--acc)}
 .pc-gate.shut{background:var(--red)}
 .pc-sys{position:absolute;right:3%;top:30%;width:18%;height:48%;border:1.5px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--text);font-size:13.5px;font-weight:700;padding:4px;transition:border-color .3s,color .3s}
@@ -113,7 +113,7 @@ footer a{color:var(--mute)}
 @media(max-width:600px){.pc{aspect-ratio:560/520}.pc-card{top:37%}}
 .pc-did{display:none}
 .pc-card small.pc-did{display:none}
-.pc .pc-card{top:auto;bottom:calc(36% + 8px)}
+.pc .pc-card{top:auto;bottom:calc(15% + 8px)}
 #problem .problem{border-left:1px solid var(--line)}
 .pc .pc-sys{align-items:flex-start;padding-top:12px}
 </style>
