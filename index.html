@@ -115,6 +115,7 @@ footer a{color:var(--mute)}
 .pc-card small.pc-did{display:none}
 .pc .pc-card{top:auto;bottom:calc(36% + 8px)}
 #problem .problem{border-left:1px solid var(--line)}
+.pc .pc-sys{align-items:flex-start;padding-top:12px}
 </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -258,7 +259,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   function play(k){
     var s=scenes[k]; reset(); setLabels(s);
     nm.textContent=s.name; co.textContent=s.co; did.textContent=s.did; cap.textContent=s.cap;
-    var toBooth=W()*0.115, through=W()*0.735;
+    var toBooth=W()*0.115, through=W()*0.73;
     at(100,function(){card.style.opacity='1';});
     at(500,function(){card.style.transform='translateX('+toBooth+'px)';});
     s.res.forEach(function(r,i){
@@ -268,7 +269,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     at(tStamp,function(){stamp.textContent=s.stamp; stamp.classList.add(s.ok?'ok':'no'); stamp.classList.add('on');});
     at(tStamp+500,function(){
       cap.classList.add('on');
-      if(s.ok){gate.classList.add('open'); card.style.transform='translateX('+through+'px) scale(.82)'; at(700,function(){sys.classList.add('in');});}
+      if(s.ok){gate.classList.add('open'); card.style.transform='translateX('+through+'px) scale(.74)'; at(700,function(){sys.classList.add('in');});}
       else{gate.classList.add('shut'); card.classList.add('shake'); at(500,function(){card.style.transform='translateX(0)';});}
     });
     at(tStamp+3000,function(){card.style.opacity='0'; cap.classList.remove('on');});
