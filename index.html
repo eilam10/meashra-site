@@ -81,15 +81,15 @@ footer a{color:var(--mute)}
 .pc,.pc *{box-sizing:border-box}
 .pc{position:relative;width:100%;max-width:680px;aspect-ratio:560/390;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;font-size:12px}
 .pc *{transition-timing-function:cubic-bezier(.4,0,.2,1)}
-.pc-lane{position:absolute;left:4%;right:4%;top:85%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
-.pc-booth{position:absolute;left:39%;top:15%;width:30%;height:70%;border:1.5px solid var(--line);border-radius:10px;padding:9% 3% 0;background:var(--bg)}
+.pc-lane{position:absolute;left:4%;right:6%;top:85%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.pc-booth{position:absolute;left:37%;top:15%;width:30%;height:70%;border:1.5px solid var(--line);border-radius:10px;padding:9% 3% 0;background:var(--bg)}
 .pc-booth-t{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-size:11.5px}
 .pc-check{display:flex;align-items:center;gap:6px;margin:8% 0;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;font-size:13.5px;line-height:1.25}
 .pc-check.on{opacity:1;transform:none}
 .pc-ic{flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;background:var(--acc)}
 .pc-check.bad .pc-ic{background:var(--red)}
 .pc-check.bad{color:var(--red)}
-.pc-gate{position:absolute;left:69%;top:55%;width:4px;height:30%;border-radius:2px;background:var(--mute);transform-origin:top center;transition:transform .5s,background .3s}
+.pc-gate{position:absolute;left:67%;top:55%;width:4px;height:30%;border-radius:2px;background:var(--mute);transform-origin:top center;transition:transform .5s,background .3s}
 .pc-gate.open{transform:scaleY(.08);background:var(--acc)}
 .pc-gate.shut{background:var(--red)}
 .pc-sys{position:absolute;right:3%;top:30%;width:18%;height:48%;border:1.5px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--text);font-size:13.5px;font-weight:700;padding:4px;transition:border-color .3s,color .3s}
@@ -116,7 +116,7 @@ footer a{color:var(--mute)}
 .pc .pc-card{top:auto;bottom:calc(15% + 8px)}
 #problem .problem{border-left:1px solid var(--line)}
 .pc .pc-sys{align-items:flex-start;padding-top:12px}
-.pc .pc-sys{top:15%;height:70%;right:4%;width:20%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);align-items:flex-start;justify-content:center;padding:6px 4px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.pc .pc-sys{top:15%;height:70%;right:6%;width:20%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);align-items:flex-start;justify-content:center;padding:6px 4px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mute)}
 .pc .pc-sys.in{border-color:var(--acc);border-style:solid;color:var(--acc)}
 @media(max-width:480px){.pc .pc-sys{font-size:8px}}
 .pc .pc-booth-t{font-weight:700}
@@ -264,7 +264,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   function play(k){
     var s=scenes[k]; reset(); setLabels(s);
     nm.textContent=s.name; co.textContent=s.co; did.textContent=s.did; cap.textContent=s.cap;
-    var toBooth=W()*0.115, through=W()*0.71;
+    var toBooth=W()*0.095, through=W()*0.69;
     at(100,function(){card.style.opacity='1';});
     at(500,function(){card.style.transform='translateX('+toBooth+'px)';});
     s.res.forEach(function(r,i){
@@ -283,7 +283,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   function still(){
     var s=scenes[0]; reset(); setLabels(s);
     nm.textContent=s.name; co.textContent=s.co; did.textContent=s.did; cap.textContent=s.cap;
-    card.style.transition='none'; card.style.opacity='1'; card.style.transform='translateX('+W()*0.115+'px)';
+    card.style.transition='none'; card.style.opacity='1'; card.style.transform='translateX('+W()*0.095+'px)';
     checks.forEach(function(c){c.classList.add('on');});
     stamp.textContent=s.stamp; stamp.className='pc-stamp ok on'; cap.classList.add('on');
   }
