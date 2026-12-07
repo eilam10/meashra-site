@@ -90,7 +90,7 @@ footer a{color:var(--mute)}
 .pc-check.bad .pc-ic{background:var(--red)}
 .pc-check.bad{color:var(--red)}
 .pc-gate{position:absolute;left:69%;top:55%;width:4px;height:30%;border-radius:2px;background:var(--mute);transform-origin:top center;transition:transform .5s,background .3s}
-.pc-gate.open{transform:rotate(-90deg);background:var(--acc)}
+.pc-gate.open{transform:scaleY(.08);background:var(--acc)}
 .pc-gate.shut{background:var(--red)}
 .pc-sys{position:absolute;right:3%;top:30%;width:18%;height:48%;border:1.5px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--text);font-size:13.5px;font-weight:700;padding:4px;transition:border-color .3s,color .3s}
 .pc-sys.in{border-color:var(--acc);border-style:solid;color:var(--acc)}
@@ -120,6 +120,7 @@ footer a{color:var(--mute)}
 .pc .pc-sys.in{border-color:var(--acc);border-style:solid;color:var(--acc)}
 @media(max-width:480px){.pc .pc-sys{font-size:8px}}
 .pc .pc-booth-t{font-weight:700}
+.pc .pc-gate{transform-origin:bottom center}
 </style>
   <link rel="icon" href="/favicon.ico?v=3" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/icon.svg?v=3">
