@@ -194,11 +194,11 @@ footer a{color:var(--mute)}
   <h2>From agent identity to cross-organization verification</h2>
   <p class="mute">Five steps, from giving an agent an identity to any organization checking it.</p>
   <ol class="steps">
-    <li><b>Provision</b>Unique DID anchored on Ethereum (Sepolia testnet)</li>
-    <li><b>Credential</b>Agent self-signs a verifiable credential</li>
+    <li><b>Provision</b>Unique DID anchored on Ethereum</li>
+    <li><b>Prove</b>Agent signs with its own key, so a copy can&rsquo;t pass</li>
     <li><b>Policy check</b>Time rules enforced at the OIDC layer; risk rules built</li>
-    <li><b>AWS access</b>Short-lived STS credentials issued</li>
-    <li><b>Verify</b>Any organization checks the agent, no account</li>
+    <li><b>AWS access</b>Short-lived AWS keys (STS), no long-lived secrets</li>
+    <li><b>Verify</b>Any organization checks it against the public record</li>
   </ol>
 </div></section>
 
