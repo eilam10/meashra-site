@@ -146,12 +146,12 @@ footer a{color:var(--mute)}
       <a class="btn p" href="mailto:eilam@meashra.com?subject=Meashra%20early%20access&body=Name%3A%0D%0AOrganization%3A%0D%0ARole%3A%0D%0A%0D%0AWe%20would%20want%20early%20access%20to%20Meashra%27s%20cross-organizational%20agent%20verification.">Join early access</a>
       </div>
     </div>
-    <div class="pc" role="img" aria-label="Animation: a registered agent passes Meashra's check; an impersonating agent and a revoked agent are rejected.">
+    <div class="pc" role="img" aria-label="Animation: a registered agent passes the passport check; an impersonating agent and a revoked agent are rejected.">
   <div class="pc-note">Checks live on Ethereum Sepolia testnet</div>
   <div class="pc-lane"></div>
   <div class="pc-booth">
-    <div class="pc-booth-t">Meashra check</div>
-    <div class="pc-check" data-i="0"><span class="pc-ic">✓</span><span class="pc-l">Proves key control</span></div>
+    <div class="pc-booth-t">Passport check</div>
+    <div class="pc-check" data-i="0"><span class="pc-ic">✓</span><span class="pc-l">Signs with its own key</span></div>
     <div class="pc-check" data-i="1"><span class="pc-ic">✓</span><span class="pc-l">Registered on-chain</span></div>
     <div class="pc-check" data-i="2"><span class="pc-ic">✓</span><span class="pc-l">Not revoked</span></div>
   </div>
@@ -243,11 +243,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
       nm=root.querySelector('.pc-name'), co=root.querySelector('.pc-co'), did=root.querySelector('.pc-did');
   var scenes=[
     {name:'Payments agent',co:'from Partner Co.',did:'did:nhim:11155111:0xfccc…1456',res:[1,1,1],stamp:'VERIFIED',ok:true,
-     labels:['Proves key control','Registered on-chain','Not revoked'],cap:'Registered agent: let in.'},
+     labels:['Signs with its own key','Registered on-chain','Not revoked'],cap:'Registered agent: let in.'},
     {name:'Payments agent',co:'claims Partner Co. · copied DID',did:'presents a copied DID',res:[0],stamp:'NOT VERIFIED',ok:false,
      labels:['Can’t prove key control'],cap:'Impersonator: fails the key-control check.'},
     {name:'Execution agent',co:'from Partner Co.',did:'did:nhim:11155111:0x…',res:[1,1,0],stamp:'REVOKED',ok:false,
-     labels:['Proves key control','Registered on-chain','Revoked on-chain'],cap:'Compromised and revoked: rejected.'}
+     labels:['Signs with its own key','Registered on-chain','Revoked on-chain'],cap:'Compromised and revoked: rejected.'}
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var timers=[]; function at(ms,f){timers.push(setTimeout(f,ms));}
