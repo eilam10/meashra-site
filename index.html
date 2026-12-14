@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meashra | Passport control for AI agents</title>
-<meta name="description" content="Fight impersonating and compromised AI agents arriving from other companies. A public registry, built to be neutral, for cross-organizational agent verification.">
+<meta name="description" content="Fight impersonating and compromised AI agents arriving from other companies. A tamper-evident public record, built to be neutral, for cross-organizational agent verification.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://meashra.com/">
 <meta property="og:title" content="Meashra | Passport control for AI agents">
@@ -148,7 +148,7 @@ footer a{color:var(--mute)}
       </div>
     </div>
     <div class="pc" role="img" aria-label="Animation: a registered agent passes the passport check; an impersonating agent and a revoked agent are rejected.">
-  <div class="pc-note">Checks live on Ethereum Sepolia testnet</div>
+  <div class="pc-note">Working prototype on testnet</div>
   <div class="pc-lane"></div>
   <div class="pc-booth">
     <div class="pc-booth-t">Passport check</div>
@@ -178,9 +178,9 @@ footer a{color:var(--mute)}
 </div></section>
 
 <section id="verify"><div class="wrap">
-  <div class="eyebrow">Live today</div>
+  <div class="eyebrow">Working prototype</div>
   <h2>Passport control for AI agents</h2>
-  <p style="margin:12px 0 22px">Check which agent is at your door, not just which company. Live on testnet today, across 13 services: agent identities, key proof, short-lived AWS credentials, policy enforcement and public revocation.</p>
+  <p style="margin:12px 0 22px">Check which agent is at your door, not just which company. A working prototype on testnet, across 13 services: agent identities, key proof, short-lived AWS credentials, policy enforcement and public revocation.</p>
   <p class="verify-note" style="margin:0">Want to see it run? <a href="mailto:eilam@meashra.com?subject=Meashra%20demo">Request a demo</a>.</p>
 </div></section>
 
@@ -189,7 +189,7 @@ footer a{color:var(--mute)}
   <h2>From agent identity to cross-organization verification</h2>
   <p class="mute">Five steps, from giving an agent an identity to any organization checking it.</p>
   <ol class="steps">
-    <li><b>Provision</b>Unique DID anchored on Ethereum</li>
+    <li><b>Provision</b>Unique DID on a tamper-evident public record, optionally anchored on a public blockchain</li>
     <li><b>Prove</b>Agent signs with its own key, so an impostor using its identity can&rsquo;t pass</li>
     <li><b>Policy check</b>Time rules enforced at the OIDC layer; risk rules built</li>
     <li><b>AWS access</b>Short-lived AWS keys (STS), no long-lived secrets</li>
@@ -200,12 +200,12 @@ footer a{color:var(--mute)}
 <section id="why"><div class="wrap">
   <div class="eyebrow">Why Meashra</div>
   <h2>What another organization can check</h2>
-  <p class="mute">Both checks another organization runs are live on testnet; authorization and attribution come next.</p>
+  <p class="mute">Both checks another organization runs work in our testnet prototype; authorization and attribution are on our roadmap.</p>
   <div class="grid">
-    <div class="card"><h3>Who the agent is</h3><p>Cryptographic proof that the agent presenting itself controls its identity key (its DID), and that it is registered, with block and time. Live on testnet.</p></div>
-    <div class="card"><h3>Whether it has been revoked</h3><p>Public, final revocation, with block and time shown. Live on testnet.</p></div>
-    <div class="card" style="grid-column:1/-1"><h3>Coming next: harder to compromise, limited if it happens</h3><ul style="margin:8px 0 0;padding-left:20px;line-height:1.6"><li>MPC keys, first the registry&rsquo;s signing key, then agent keys: stealing one key share isn&rsquo;t enough to sign as an agent, so key theft is stopped up front.</li><li>Spending limits and scope per agent, enforced outside the agent, so a manipulated agent can do only so much.</li><li>Access events anchored on the public chain, so a disputed action traces to an agent.</li><li>KYB linkage to the verified business behind each agent.</li><li>Hybrid post-quantum keys alongside current keys, so identities stay harder to forge.</li></ul></div>
-    <div class="card" style="grid-column:1/-1"><h3>Our vision</h3><p>We’re building the trust layer for AI agents that cross company lines. Every organization should be able to check the agents other companies send into its systems: who each one is, whether it has been revoked, what it is allowed to do, and what it did, against one public registry, built to be neutral.</p></div>
+    <div class="card"><h3>Who the agent is</h3><p>Cryptographic proof that the agent presenting itself controls its identity key (its DID), and that it is registered, with block and time. Working in our testnet prototype.</p></div>
+    <div class="card"><h3>Whether it has been revoked</h3><p>Public, final revocation, with block and time shown. Working in our testnet prototype.</p></div>
+    <div class="card" style="grid-column:1/-1"><h3>On our roadmap</h3><ul style="margin:8px 0 0;padding-left:20px;line-height:1.6"><li>Post-quantum signatures (NIST ML-DSA) alongside current keys, as a first priority.</li><li>Harder to compromise: keys split so that no single stolen key can sign as an agent.</li><li>Limited if it happens: spending limits and scope per agent, enforced outside the agent.</li><li>A record of what each agent did that no single party can alter, so a disputed action traces to an agent.</li><li>A link to the verified business behind each agent.</li></ul></div>
+    <div class="card" style="grid-column:1/-1"><h3>Our vision</h3><p>We’re building the trust layer for AI agents that cross company lines. Every organization should be able to check the agents other companies send into its systems: who each one is, whether it has been revoked, what it is allowed to do, and what it did, against one tamper-evident record that no single party controls.</p></div>
   </div>
   </div></section>
 
